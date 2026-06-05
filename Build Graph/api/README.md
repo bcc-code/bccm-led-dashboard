@@ -25,11 +25,11 @@ Flags (with env fallbacks). Token is required.
 | `-token`         | `SEMAPHORE_TOKEN`  | —           | Semaphore API token (required)            |
 | `-org`           | `SEMAPHORE_ORG`    | `bccmedia`  | Semaphore organization                    |
 | `-addr`          | `ADDR` / `PORT`    | `:8080`     | HTTP listen address (`PORT` → `:<port>`)  |
-| `-cols`          |                    | `8`         | Projects / grid columns                   |
-| `-dots`          |                    | `16`        | Pipelines / dots per column               |
-| `-window`        |                    | `7`         | Only consider pipelines newer than N days |
-| `-refresh`       |                    | `60`        | Seconds between grid refreshes            |
-| `-projects-ttl`  |                    | `600`       | Seconds between project-list refreshes    |
+| `-cols`          | `COLS`             | `8`         | Projects / grid columns                   |
+| `-dots`          | `DOTS`             | `16`        | Pipelines / dots per column               |
+| `-window`        | `WINDOW`           | `7`         | Only consider pipelines newer than N days |
+| `-refresh`       | `REFRESH`          | `60`        | Seconds between grid refreshes            |
+| `-projects-ttl`  | `PROJECTS_TTL`     | `600`       | Seconds between project-list refreshes    |
 
 ## Endpoints
 

@@ -94,6 +94,15 @@ func envOr(key, def string) string {
 	return def
 }
 
+func envOrInt(key string, def int) int {
+	if v := os.Getenv(key); v != "" {
+		if n, err := strconv.Atoi(v); err == nil {
+			return n
+		}
+	}
+	return def
+}
+
 // defaultAddr resolves the listen address from the environment: ADDR wins, else PORT
 // (the convention used by most PaaS hosts) becomes ":<port>", else ":8080".
 func defaultAddr() string {
@@ -111,11 +120,11 @@ func parseConfig() config {
 	flag.StringVar(&c.token, "token", os.Getenv("SEMAPHORE_TOKEN"), "Semaphore API token (or SEMAPHORE_TOKEN)")
 	flag.StringVar(&c.org, "org", envOr("SEMAPHORE_ORG", "bccmedia"), "Semaphore organization (or SEMAPHORE_ORG)")
 	flag.StringVar(&c.addr, "addr", defaultAddr(), "HTTP listen address (or ADDR / PORT)")
-	flag.IntVar(&c.cols, "cols", 8, "number of projects / grid columns")
-	flag.IntVar(&c.dots, "dots", 16, "number of pipelines / dots per column")
-	flag.IntVar(&c.windowDays, "window", 7, "only consider pipelines newer than this many days")
-	refresh := flag.Int("refresh", 60, "seconds between grid refreshes")
-	projectsTTL := flag.Int("projects-ttl", 600, "seconds between project-list refreshes")
+	flag.IntVar(&c.cols, "cols", envOrInt("COLS", 8), "number of projects / grid columns (or COLS)")
+	flag.IntVar(&c.dots, "dots", envOrInt("DOTS", 16), "number of pipelines / dots per column (or DOTS)")
+	flag.IntVar(&c.windowDays, "window", envOrInt("WINDOW", 7), "only consider pipelines newer than this many days (or WINDOW)")
+	refresh := flag.Int("refresh", envOrInt("REFRESH", 60), "seconds between grid refreshes (or REFRESH)")
+	projectsTTL := flag.Int("projects-ttl", envOrInt("PROJECTS_TTL", 600), "seconds between project-list refreshes (or PROJECTS_TTL)")
 	flag.Parse()
 	c.refresh = time.Duration(*refresh) * time.Second
 	c.projectsTTL = time.Duration(*projectsTTL) * time.Second
