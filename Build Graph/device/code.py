@@ -95,17 +95,26 @@ while not esp.is_connected:
         time.sleep(2)
 print("connected, ip:", esp.pretty_ip(esp.ip_address))
 
+esp.set_dns_config("8.8.8.8", "8.8.4.4")  # guest WiFi hands out an unusable resolver
+
 pool = adafruit_connection_manager.get_radio_socketpool(esp)
 ssl_context = adafruit_connection_manager.get_radio_ssl_context(esp)
 session = adafruit_requests.Session(pool, ssl_context)
 
 
 def fetch_grid():
-    res = session.get(GRID_URL)
-    try:
-        return res.text
-    finally:
-        res.close()
+    last = None
+    for _ in range(3):
+        try:
+            res = session.get(GRID_URL)
+            try:
+                return res.text
+            finally:
+                res.close()
+        except Exception as e:
+            last = e
+            time.sleep(2)
+    raise last
 
 
 while True:
