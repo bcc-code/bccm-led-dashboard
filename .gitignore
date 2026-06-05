@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# CircuitPython device-generated files
+boot_out.txt
+
+# Secrets (WiFi creds + API host) — keep off the repo
+secrets.py
+
+# Go build artifact (compiled binary checked into Build Graph/api/)
+/Build Graph/api/api
+
+# Python
+__pycache__/
+*.py[cod]
